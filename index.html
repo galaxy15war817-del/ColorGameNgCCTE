@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html>
+<head>
+ 
+    <title> Scatter NG PILIPINO</title>
+ 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+    <style>
+ 
+        * {
+            box-sizing: border-box;
+        }
+ 
+        body {
+            margin: 0;
+            padding: 10px;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+
+            background-image: url("https://t3.ftcdn.net/jpg/06/49/09/28/360_F_649092827_TA6q4LkRe00I4FXrTLhZzmg2WVOxT4IB.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+
+            min-height: 100vh;
+        }
+ 
+        h1 {
+            font-size: 30px;
+            margin: 10px 0;
+            color: white;
+            text-shadow: 2px 2px 6px black;
+        }
+ 
+        p {
+            font-size: 18px;
+            margin: 8px;
+            color: white;
+            text-shadow: 2px 2px 5px black;
+        }
+ 
+        #score {
+            font-size: 32px;
+        }
+
+        h2 {
+            color: white;
+            text-shadow: 2px 2px 6px black;
+        }
+ 
+        #level {
+            font-size: 22px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 6px black;
+        }
+ 
+        #game {
+            width: min(94vw, 550px);
+            height: min(94vw, 550px);
+ 
+            margin: 15px auto;
+ 
+            display: grid;
+            gap: 5px;
+ 
+            touch-action: manipulation;
+        }
+ 
+        .box {
+            width: 100%;
+            height: 100%;
+ 
+            border: 2px solid white;
+            border-radius: 6px;
+ 
+            cursor: pointer;
+ 
+            transition: transform 0.08s;
+        }
+ 
+        .box:active {
+            transform: scale(0.92);
+        }
+ 
+        button {
+            width: 90%;
+            max-width: 400px;
+ 
+            padding: 17px;
+ 
+            font-size: 22px;
+            font-weight: bold;
+ 
+            border: none;
+            border-radius: 12px;
+ 
+            background: #222;
+            color: white;
+ 
+            cursor: pointer;
+
+            transition: transform 0.1s ease;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+ 
+        #message {
+            font-size: 20px;
+            font-weight: bold;
+            min-height: 28px;
+            color: white;
+            text-shadow: 2px 2px 5px black;
+        }
+
+        .side-message {
+            position: fixed;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            
+            width: 180px;
+            
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+            
+            text-shadow: 2px 2px 6px black;
+            
+            line-height: 1.4;
+            
+            pointer-events: none;
+        }
+ 
+        @media (max-width: 600px) {
+ 
+            body {
+                padding: 8px;
+            }
+ 
+            h1 {
+                font-size: 26px;
+            }
+ 
+            #game {
+                width: 94vw;
+                height: 94vw;
+                gap: 4px;
+            }
+ 
+            .box {
+                border-width: 1px;
+                border-radius: 4px;
+            }
+ 
+            button {
+                font-size: 22px;
+                padding: 19px;
+            }
+
+            .side-message {
+                display: none;
+            }
+        }
+ 
+    </style>
+ 
+</head>
+ 
+<body>
+ 
+    <h1> Scatter ng BAYAN!! "Yamero"</h1>
+ 
+    <p>Find the Nakakaibang color</p>
+ 
+    <h2>
+        Scure MUU:
+        <span id="score">0</span>
+    </h2>
+ 
+    <div id="level">Livil: 4 × 4</div>
+ 
+    <div id="game"></div>
+ 
+    <p id="message">Press Simula to begin</p>
+ 
+    <button onclick="startGame()">START Laro</button>
+
+    <div class="side-message">
+        BE READY TO FACE<br>
+        YOUR OWN MISTAKES
+    </div>
+ 
+<script>
+ 
+var score = 0;
+var gridSize = 4;
+ 
+ 
+function startGame() {
+ 
+    score = 0;
+    gridSize = 4;
+ 
+    document.getElementById("score").innerHTML = score;
+ 
+    document.getElementById("message").innerHTML =
+        "Find the different color";
+ 
+    newRound();
+}
+ 
+ 
+function newRound() {
+ 
+    var game = document.getElementById("game");
+ 
+    game.innerHTML = "";
+ 
+    game.style.gridTemplateColumns =
+        "repeat(" + gridSize + ", 1fr)";
+ 
+    game.style.gridTemplateRows =
+        "repeat(" + gridSize + ", 1fr)";
+ 
+    document.getElementById("level").innerHTML =
+        "Level: " + gridSize + " × " + gridSize;
+ 
+ 
+    var colors = [
+ 
+        [255, 0, 0],
+        [0, 120, 255],
+        [0, 180, 80],
+        [150, 0, 200],
+        [255, 140, 0],
+        [255, 200, 0],
+        [0, 180, 180],
+        [255, 105, 180]
+ 
+    ];
+ 
+ 
+    var color =
+        colors[Math.floor(Math.random() * colors.length)];
+ 
+ 
+    var r = color[0];
+    var g = color[1];
+    var b = color[2];
+ 
+ 
+    var difference;
+ 
+    if (score < 3) {
+ 
+        difference = 60;
+ 
+    }
+    else if (score < 6) {
+ 
+        difference = 50;
+ 
+    }
+    else if (score < 10) {
+ 
+        difference = 40;
+ 
+    }
+    else if (score < 15) {
+ 
+        difference = 32;
+ 
+    }
+    else if (score < 20) {
+ 
+        difference = 25;
+ 
+    }
+    else if (score < 30) {
+ 
+        difference = 20;
+ 
+    }
+    else {
+ 
+        difference = 15;
+ 
+    }
+ 
+ 
+    var differentR;
+    var differentG;
+    var differentB;
+ 
+ 
+    if (
+        r + difference <= 255 &&
+        g + difference <= 255 &&
+        b + difference <= 255
+    ) {
+ 
+        differentR = r + difference;
+        differentG = g + difference;
+        differentB = b + difference;
+ 
+    }
+    else {
+ 
+        differentR = Math.max(0, r - difference);
+        differentG = Math.max(0, g - difference);
+        differentB = Math.max(0, b - difference);
+ 
+    }
+ 
+ 
+    var totalBoxes = gridSize * gridSize;
+ 
+    var answer =
+        Math.floor(Math.random() * totalBoxes);
+ 
+ 
+    for (var i = 0; i < totalBoxes; i++) {
+ 
+        var box =
+            document.createElement("div");
+ 
+        box.className = "box";
+ 
+ 
+        if (i == answer) {
+ 
+            box.style.backgroundColor =
+                "rgb(" +
+                differentR + "," +
+                differentG + "," +
+                differentB +
+                ")";
+ 
+ 
+            box.onclick = function() {
+ 
+                score++;
+ 
+                document.getElementById("score")
+                    .innerHTML = score;
+ 
+                document.getElementById("message")
+                    .innerHTML = "Correct!";
+ 
+ 
+                if (score % 5 == 0) {
+ 
+                    gridSize++;
+ 
+                }
+ 
+                newRound();
+ 
+            };
+ 
+        }
+ 
+        else {
+ 
+            box.style.backgroundColor =
+                "rgb(" +
+                r + "," +
+                g + "," +
+                b +
+                ")";
+ 
+ 
+            box.onclick = function() {
+ 
+                document.getElementById("message")
+                    .innerHTML =
+                    "Wrong! Try again.";
+ 
+            };
+ 
+        }
+ 
+ 
+        game.appendChild(box);
+ 
+    }
+ 
+}
+ 
+</script>
+ 
+</body>
+</html>
